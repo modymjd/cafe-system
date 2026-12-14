@@ -14,7 +14,7 @@ function fixture(role: StaffRecord['role'] = 'cashier') {
     findUser: async () => user,
     verifyPassword: async (hash, pass) => { calls.verify++; return hash==='argon2-test-hash' && pass==='correct'; },
     verifyAdminMfa: async () => { calls.mfa++; return mfaOk; },
-    createSessionIfAllowed: async (data:NewSession) => { calls.insert++; if (!sessionAllowed || !user) return false; session={...data,revokedAt:null,user}; return true; },
+    createSessionIfAllowed: async (data:NewSession) => { calls.insert++; if (!sessionAllowed || !user) return false; session={cafeId:data.cafeId,userId:data.userId,tokenHash:data.tokenHash,expiresAt:data.expiresAt,mfaVerifiedAt:data.mfaVerifiedAt,revokedAt:null,user}; return true; },
   };
   const sessionDeps: SessionDependencies = {
     findSession: async () => { calls.lookup++; return session; },

@@ -19,7 +19,7 @@ export interface SessionRecord {
   revokedAt: Date | null;
   mfaVerifiedAt: Date | null;
   /** Must be freshly loaded from the database, never from browser input. */
-  user: StaffRecord;
+  user: Pick<StaffRecord, 'id' | 'cafeId' | 'role' | 'active' | 'mfaEnabled'>;
 }
 export interface NewSession {
   cafeId: string;
@@ -27,6 +27,9 @@ export interface NewSession {
   tokenHash: string;
   expiresAt: Date;
   mfaVerifiedAt: Date | null;
+  /** Verification snapshot: compare inside the database transaction, never persist or log. */
+  verifiedPasswordHash: string;
+  verifiedRole: Role;
 }
 export interface LoginDependencies {
   /** Required: an atomic, shared account/device/IP-aware limiter. Fail closed if unavailable. */
@@ -92,7 +95,7 @@ export async function login(input: LoginInput, deps: LoginDependencies, settings
   }
   const token = randomBytes(32).toString('base64url');
   const expiresAt = new Date(Date.now() + settings.sessionTtlMs);
-  const accepted = await deps.createSessionIfAllowed({ cafeId: user.cafeId, userId: user.id, tokenHash: tokenHash(token), expiresAt, mfaVerifiedAt }, settings.maxSessions);
+  const accepted = await deps.createSessionIfAllowed({ cafeId: user.cafeId, userId: user.id, tokenHash: tokenHash(token), expiresAt, mfaVerifiedAt, verifiedPasswordHash: user.passwordHash, verifiedRole: user.role }, settings.maxSessions);
   if (!accepted) return null;
   return { token, expiresAt };
 }

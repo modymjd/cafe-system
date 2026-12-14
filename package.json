@@ -10,11 +10,14 @@
     "test": "node --test packages/shared/test/*.test.ts apps/api/test/*.test.ts",
     "db:validate": "prisma validate",
     "db:migrate:dev": "prisma migrate deploy",
-    "db:generate": "prisma generate"
+    "db:generate": "prisma generate",
+    "test:db": "node --test apps/api/test-db/*.test.ts"
   },
   "type": "module",
   "dependencies": {
-    "@prisma/client": "7.10.1"
+    "@prisma/client": "7.10.1",
+    "@prisma/adapter-pg": "7.10.1",
+    "pg": "8.23.1"
   },
   "devDependencies": {
     "prisma": "7.10.1"
