@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "description": "QR cafe ordering system - initial foundation",
   "engines": {
-    "node": ">=24 <27"
+    "node": ">=24.7.0 <27"
   },
   "scripts": {
     "test": "node --test packages/shared/test/*.test.ts apps/api/test/*.test.ts",
