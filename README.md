@@ -33,3 +33,18 @@ docker compose --env-file .env -f infra/compose.dev.yaml down
 
 ## المطلوب لاستكمال المرحلة الأولى
 Express وPrisma وmigrations وقاعدة البيانات، تسجيل الدخول الآمن وRBAC و2FA والجلسات وseed آمن، إعداد التطبيقات، reverse proxy، واختبارات integration حقيقية. يجب تشغيل Docker وفحص الخدمات قبل اعتمادها. ملف PDF والقرارات المفتوحة عن قواعد الدفع والضرائب مطلوبة قبل تثبيت التفاصيل المتأثرة.
+
+## تجربة مخطط قاعدة البيانات — محلي فقط
+
+هذه التعليمات تنشئ مشروع Docker مستقل باسم `qr-cafe-dev-db` للتجربة، ولا تنقل بيانات الحاويات السابقة. تأكد أنك تعمل على بيانات تطوير قابلة للاستبدال، وليس على بيانات إنتاج. PostgreSQL متاح محليًا فقط على المنفذ 5433، وقد يحتاج المنفذ للتغيير إن كان مشغولًا.
+
+```sh
+npm install
+docker compose -p qr-cafe-dev-db --env-file .env -f infra/compose.dev.yaml -f infra/compose.prisma.dev.yaml up -d
+npm run db:validate
+npm run db:migrate:dev
+npm run db:generate
+npm test
+```
+
+إعداد Prisma الموجود الآن للتطوير فقط، ولا يتصل إلا بـ localhost:5433. لا يحوي seed أو حسابات افتراضية. لا ترسل ملف `.env` أو كلمة السر لأي شخص. لا تحذف volumes عند الاستكشاف حتى لا تفقد بيانات التطوير.

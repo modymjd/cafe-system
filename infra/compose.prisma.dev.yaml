@@ -1,0 +1,6 @@
+# Local development override only. Do not use in production.
+# Bind PostgreSQL to localhost, not the public network.
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:5433:5432"
