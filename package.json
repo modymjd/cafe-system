@@ -1,0 +1,13 @@
+{
+  "name": "qr-cafe",
+  "private": true,
+  "version": "0.0.1",
+  "description": "QR cafe ordering system - initial foundation",
+  "engines": {
+    "node": ">=24 <27"
+  },
+  "scripts": {
+    "test": "node --test packages/shared/test/*.test.ts"
+  },
+  "type": "module"
+}
