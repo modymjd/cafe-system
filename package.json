@@ -7,7 +7,7 @@
     "node": ">=24 <27"
   },
   "scripts": {
-    "test": "node --test packages/shared/test/*.test.ts"
+    "test": "node --test packages/shared/test/*.test.ts apps/api/test/*.test.ts"
   },
   "type": "module"
 }
